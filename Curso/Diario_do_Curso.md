@@ -1322,3 +1322,38 @@ const tarefas1Atualizadas = tarefas1.map((tarefa) => {
   return tarefa;
 });
 ```
+
+## Data: 25/11/2026
+
+## Aula — Revisão de Closures, Referências e Cópia de Objetos
+
+### Conteúdos estudados
+
+- Revisão de escopo e comportamento de variáveis.
+- Closures e preservação do ambiente léxico.
+- Compartilhamento e independência de estados entre closures.
+- Encapsulamento de variáveis utilizando closures.
+- Diferença entre variável privada e propriedade pública de um objeto.
+- Diferença entre `let` e `const` na reatribuição de variáveis.
+- Referências compartilhadas entre objetos.
+- Cópia de objetos utilizando spread operator (`...`).
+- Shallow Copy (cópia superficial).
+- Cópia de objetos aninhados utilizando spread.
+
+### Conceitos praticados
+
+- Cada chamada de uma função que cria uma closure pode manter seu próprio estado independente.
+- Duas variáveis podem apontar para o mesmo objeto.
+- Atribuir um objeto a outra variável não cria uma cópia.
+- `const` impede a reatribuição da variável, mas permite modificar propriedades do objeto.
+- O spread cria um novo objeto, mas sua cópia é superficial.
+- Objetos internos podem continuar compartilhando referências após uma cópia superficial.
+- A cópia de objetos aninhados com spread permite criar cópias independentes dos níveis explicitamente copiados.
+
+### Exercícios práticos
+
+Foram realizados exercícios envolvendo contas bancárias com closures, referências compartilhadas, atribuição de objetos, spread e cópia de objetos aninhados.
+
+### Resultado da aula
+
+Houve avanço na compreensão de closures, encapsulamento, referências e cópias de objetos, com atenção especial à diferença entre compartilhar uma referência e criar um novo objeto.

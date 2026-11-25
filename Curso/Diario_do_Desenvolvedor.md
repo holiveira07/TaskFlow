@@ -757,3 +757,36 @@ Essa compreensão será importante na próxima etapa do curso, principalmente no
 ### Próximo passo
 
 Continuar a consolidação de JavaScript moderno e avançar para os próximos conteúdos da sequência do curso, aplicando os conceitos no TaskFlow.
+
+## Data: 25/11/2026
+
+## Registro de evolução — Closures e referências em JavaScript
+
+### Conhecimentos praticados
+
+- Criação de closures para preservar estados internos.
+- Compartilhamento de estado entre referências ao mesmo objeto.
+- Encapsulamento de variáveis por meio de funções.
+- Diferença entre reatribuição de variáveis `let` e `const`.
+- Manipulação de objetos e propriedades.
+- Cópia superficial utilizando spread operator.
+- Identificação de referências compartilhadas em objetos aninhados.
+- Criação de cópias independentes de objetos internos utilizando spread.
+
+### Dificuldades e evolução
+
+Durante os exercícios, foi necessário reforçar a diferença entre uma variável privada mantida por uma closure e uma propriedade criada diretamente em um objeto.
+
+Também foram trabalhadas situações em que duas variáveis apontam para o mesmo objeto e situações em que um novo objeto é criado por meio do spread operator.
+
+Houve um equívoco inicial na identificação dos efeitos de uma cópia superficial, que foi corrigido durante a resolução dos exercícios.
+
+### Reflexão profissional
+
+Compreender referências, closures e cópias de objetos é importante para desenvolver aplicações JavaScript previsíveis.
+
+Esses conhecimentos serão especialmente úteis no trabalho com gerenciamento de estado e imutabilidade no React.
+
+### Próximo passo
+
+Continuar os exercícios de cópia superficial e aprofundar o conceito de cópia profunda (Deep Copy), antes de avançar para os próximos conteúdos do curso.

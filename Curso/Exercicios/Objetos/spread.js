@@ -254,3 +254,20 @@ const tarefas1Atualizadas = tarefas1.map((tarefa) => {
 });
 
 console.log(tarefas1Atualizadas);
+
+const contaA = {
+  titular: "Otávio",
+  endereco: {
+    cidade: "Conceição de Jacareí",
+  },
+};
+
+const contaB = {
+  ...contaA,
+  endereco: { ...contaA.endereco },
+};
+
+contaB.endereco.cidade = "Cachoeira de Macacú";
+
+console.log(contaA.endereco.cidade);
+console.log(contaB.endereco.cidade);
