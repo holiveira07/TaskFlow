@@ -271,3 +271,28 @@ contaB.endereco.cidade = "Cachoeira de Macacú";
 
 console.log(contaA.endereco.cidade);
 console.log(contaB.endereco.cidade);
+
+const produto1 = {
+  nome: "Notebook",
+  especificacoes: {
+    memoria: {
+      ram: "16GB",
+    },
+  },
+};
+
+const copiaProduto = {
+  ...produto1,
+
+  especificacoes: {
+    ...produto1.especificacoes,
+    memoria: {
+      ...produto1.especificacoes.memoria,
+      ram: " 36gb",
+      ssd: "200gb",
+    },
+  },
+};
+
+console.log(produto1.especificacoes.memoria.ram);
+console.log(copiaProduto.especificacoes.memoria.ram);

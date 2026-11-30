@@ -1357,3 +1357,36 @@ Foram realizados exercícios envolvendo contas bancárias com closures, referên
 ### Resultado da aula
 
 Houve avanço na compreensão de closures, encapsulamento, referências e cópias de objetos, com atenção especial à diferença entre compartilhar uma referência e criar um novo objeto.
+
+## Data: 30/11/2026
+
+### Aula — Referências, Cópia Superficial e Cópia Profunda em JavaScript
+
+**Conteúdos estudados:**
+
+- Atribuição de objetos por referência.
+- Diferença entre compartilhar uma referência e criar um novo objeto.
+- Cópia superficial (_Shallow Copy_) utilizando o operador spread (`...`).
+- Comportamento de objetos aninhados durante uma cópia superficial.
+- Cópia profunda (_Deep Copy_) utilizando `structuredClone()`.
+- Cópia profunda manual utilizando spread aninhado.
+- Limitações do `structuredClone()`, especialmente com funções.
+- Diferenças entre propriedades primitivas e propriedades que armazenam referências a objetos.
+
+**Práticas realizadas:**
+
+1. Criação de objetos e cópias utilizando atribuição direta.
+2. Identificação de alterações compartilhadas entre objetos.
+3. Criação de cópias superficiais com spread.
+4. Criação de cópias profundas com spread aninhado.
+5. Utilização de `structuredClone()` em objetos com propriedades aninhadas.
+6. Comparação dos valores do objeto original e de suas cópias.
+7. Identificação do comportamento de funções durante a clonagem.
+
+**Aprendizado principal:**
+
+A atribuição direta de um objeto compartilha a mesma referência. O spread cria uma cópia superficial, mantendo referências compartilhadas nos objetos aninhados. Já `structuredClone()` permite criar uma cópia profunda de estruturas de dados compatíveis, mantendo o objeto original independente das alterações realizadas na cópia.
+
+**Observação:**
+
+Funções não são compatíveis com o algoritmo de clonagem estruturada e podem provocar `DataCloneError`.

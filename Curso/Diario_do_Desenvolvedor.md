@@ -790,3 +790,32 @@ Esses conhecimentos serão especialmente úteis no trabalho com gerenciamento de
 ### Próximo passo
 
 Continuar os exercícios de cópia superficial e aprofundar o conceito de cópia profunda (Deep Copy), antes de avançar para os próximos conteúdos do curso.
+
+## Data: 30/11/2026
+
+### Registro de evolução — Referências e Cópias de Objetos
+
+**Conhecimentos praticados:**
+
+- Compreensão de referências em objetos JavaScript.
+- Diferença entre atribuição direta e cópia de objetos.
+- Utilização do operador spread para cópias superficiais.
+- Criação de cópias independentes de objetos aninhados.
+- Utilização de `structuredClone()` para cópias profundas.
+- Identificação de limitações da clonagem estruturada.
+
+**Dificuldades encontradas:**
+
+Durante os exercícios, houve algumas confusões ao identificar qual variável estava sendo consultada e qual objeto havia recebido determinada alteração.
+
+Também foi necessário reforçar a diferença entre uma cópia superficial e uma cópia profunda, principalmente no tratamento de objetos aninhados.
+
+**Evolução percebida:**
+
+Consegui construir sozinho uma cópia profunda utilizando spread aninhado e também utilizar `structuredClone()` em um objeto com endereço e contato.
+
+Os exercícios ajudaram a compreender que objetos diferentes podem compartilhar referências internas ou possuir estruturas completamente independentes.
+
+**Reflexão profissional:**
+
+O conhecimento sobre referências e cópias de objetos é importante para evitar alterações indesejadas em estruturas de dados. Esse entendimento será especialmente relevante nos próximos estudos de JavaScript e, futuramente, no desenvolvimento com React, principalmente no gerenciamento de estado e na imutabilidade.
