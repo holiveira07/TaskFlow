@@ -1390,3 +1390,56 @@ A atribuição direta de um objeto compartilha a mesma referência. O spread cri
 **Observação:**
 
 Funções não são compatíveis com o algoritmo de clonagem estruturada e podem provocar `DataCloneError`.
+
+### 03/12/2026
+
+### DOM — Document Object Model
+
+DOM significa Document Object Model (Modelo de Objetos do Documento).
+
+É uma representação estruturada do documento HTML, organizada
+como uma árvore de objetos.
+
+O JavaScript utiliza o DOM para acessar, consultar e modificar
+os elementos da página.
+
+Uma analogia para compreender:
+
+- HTML: estrutura da página.
+- CSS: aparência visual.
+- JavaScript: cérebro responsável pelo comportamento e pela interação.
+- DOM: representação da página que permite ao JavaScript
+  interagir com seus elementos.
+
+  ## Manipulação do DOM — Seleção e alteração de elementos
+
+### C — Conceito
+
+O DOM (Document Object Model) representa o documento HTML como uma estrutura de objetos que permite ao JavaScript acessar e manipular os elementos da página.
+
+### A — Aplicação
+
+Utilizamos o DOM para selecionar elementos, alterar textos, modificar propriedades, percorrer coleções e manipular classes CSS.
+
+### D — Demonstração
+
+- `document.querySelector()` — seleciona o primeiro elemento correspondente.
+- `document.querySelectorAll()` — seleciona todos os elementos correspondentes e retorna uma NodeList.
+- `document.getElementById()` — seleciona um elemento pelo ID.
+- `textContent` — lê ou altera o conteúdo textual.
+- `forEach()` — percorre uma coleção de elementos.
+- `classList.remove()` — remove uma classe CSS.
+- `disabled` — permite consultar ou alterar o estado de um botão.
+
+### E — Evidência
+
+Foi desenvolvido um exercício prático que:
+
+1. Alterou o título da página.
+2. Percorreu parágrafos e exibiu seus textos no console.
+3. Habilitou um botão.
+4. Removeu uma classe CSS de uma mensagem.
+
+### R — Revisão
+
+Consolidada a diferença entre `querySelector()` e `querySelectorAll()`, além da seleção por ID, manipulação de conteúdo, propriedades e classes.

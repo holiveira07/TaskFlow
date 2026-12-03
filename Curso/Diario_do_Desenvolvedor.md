@@ -819,3 +819,41 @@ Os exercícios ajudaram a compreender que objetos diferentes podem compartilhar 
 **Reflexão profissional:**
 
 O conhecimento sobre referências e cópias de objetos é importante para evitar alterações indesejadas em estruturas de dados. Esse entendimento será especialmente relevante nos próximos estudos de JavaScript e, futuramente, no desenvolvimento com React, principalmente no gerenciamento de estado e na imutabilidade.
+
+## 03/12/2026
+
+## Registro de evolução — Manipulação do DOM
+
+**Data:** 03/12/2026  
+**Assunto:** Consolidação dos fundamentos de Manipulação do DOM
+
+### O que aprendi
+
+- Compreendi o DOM como a representação do documento HTML que permite ao JavaScript acessar e manipular os elementos da página.
+- Aprendi a diferença entre `querySelector()` e `querySelectorAll()`.
+- Pratiquei a seleção de elementos por tag, classe e ID.
+- Consolidei o uso de `textContent` para alterar textos.
+- Pratiquei o `forEach()` para percorrer coleções de elementos.
+- Aprendi a modificar propriedades como `disabled`.
+- Pratiquei a manipulação de classes CSS com `classList.remove()`.
+
+### Prática realizada
+
+Desenvolvi um exercício utilizando JavaScript para:
+
+1. Alterar o título da página.
+2. Percorrer parágrafos e exibir seus conteúdos no console.
+3. Habilitar um botão.
+4. Remover uma classe CSS de um elemento.
+
+### Minha evolução
+
+Consegui reunir diferentes conceitos de Manipulação do DOM em um único exercício, escrevendo o código e compreendendo a função de cada instrução.
+
+### Ponto de atenção
+
+Continuar praticando para ganhar velocidade e autonomia na manipulação de elementos HTML.
+
+### Próxima etapa
+
+Estudar e praticar eventos com `addEventListener()`, consolidando a interação entre JavaScript e elementos da página.

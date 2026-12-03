@@ -43,3 +43,5 @@ const {
 console.log(Notebook, memoriaRam, processador); // saída: Notebook 16GB Intel i5
 console.log(produto.especificacoes.armazenamento); // saída: 512GB SSD
 console.log(disco); // saída: 512GB SSD
+
+// --- Desestruturação de objetos (Destructuring) ---//
