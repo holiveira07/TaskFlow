@@ -1443,3 +1443,37 @@ Foi desenvolvido um exercício prático que:
 ### R — Revisão
 
 Consolidada a diferença entre `querySelector()` e `querySelectorAll()`, além da seleção por ID, manipulação de conteúdo, propriedades e classes.
+
+# Módulo 10 — Manipulação do DOM
+
+## Aula 4 — Eventos, callbacks e controle de estado
+
+**Data:** 09/12/2026
+
+### C — Conceito
+
+Eventos são ocorrências detectadas pelo navegador que permitem ao JavaScript reagir às ações do usuário.
+
+O método `addEventListener()` registra um ouvinte para determinado evento, permitindo executar uma função quando ele acontecer.
+
+Uma função callback é uma função passada como argumento para outra função, para ser executada posteriormente ou em um momento específico.
+
+### A — Aplicação
+
+Os eventos permitem criar interatividade nas aplicações, como:
+
+- Responder a cliques em botões.
+- Mostrar e ocultar mensagens.
+- Curtir e descurtir publicações.
+- Atualizar informações na interface.
+- Executar funcionalidades em resposta às ações do usuário.
+
+### D — Demonstração
+
+#### 1. Utilizando addEventListener()
+
+```javascript
+botao.addEventListener("click", () => {
+  console.log("Botão clicado!");
+});
+```

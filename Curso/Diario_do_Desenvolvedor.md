@@ -857,3 +857,72 @@ Continuar praticando para ganhar velocidade e autonomia na manipulação de elem
 ### Próxima etapa
 
 Estudar e praticar eventos com `addEventListener()`, consolidando a interação entre JavaScript e elementos da página.
+
+## Registro de evolução — Eventos e interatividade no DOM
+
+**Data:** 09/12/2026
+
+### Conteúdo estudado
+
+Avancei nos estudos de Manipulação do DOM, aprofundando o funcionamento dos eventos, funções callback e organização do código JavaScript.
+
+### Práticas desenvolvidas
+
+**1. Botão de curtir e descurtir**
+
+Desenvolvi uma funcionalidade de curtidas utilizando um único botão.
+
+Durante a implementação, pratiquei:
+
+- Controle de estado com variáveis booleanas.
+- Alternância de valores com o operador `!`.
+- Estruturas condicionais `if/else`.
+- Incremento e decremento de valores.
+- Atualização de elementos com `textContent`.
+- Manipulação de classes CSS.
+
+Também melhorei a apresentação visual do botão utilizando CSS, transições e efeitos de interação.
+
+**2. Organização da funcionalidade**
+
+Inicialmente, toda a lógica estava concentrada dentro do `addEventListener()`.
+
+Depois, consegui separar a lógica em uma função nomeada chamada `alternarCurtidas()`.
+
+Essa mudança me ajudou a compreender melhor a separação de responsabilidades.
+
+**3. Botão de mostrar e ocultar mensagem**
+
+Desenvolvi outra funcionalidade utilizando:
+
+- Uma variável booleana.
+- Alternância de estado com `!`.
+- Estrutura `if/else`.
+- Função nomeada.
+- Evento `click`.
+- Atualização do conteúdo do parágrafo e do texto do botão.
+
+### Dificuldades e descobertas
+
+Durante os exercícios, tive dificuldade inicial para lembrar como controlar o incremento e decremento de uma variável.
+
+Também precisei compreender melhor a diferença entre passar uma referência de função e executar uma função imediatamente.
+
+Consegui identificar sozinho um erro na lógica do botão de curtidas, causado pela utilização incorreta da condição `if` após a alternância do estado.
+
+Essa experiência ajudou a desenvolver meu raciocínio de depuração (debugging).
+
+### Minha evolução
+
+Consegui construir duas funcionalidades interativas utilizando os conceitos estudados, adaptando uma lógica já conhecida para resolver um problema diferente.
+
+Também comecei a compreender melhor a importância de organizar o código em funções com responsabilidades específicas.
+
+Percebi que não basta fazer o código funcionar: é importante entender o fluxo de execução e saber explicar o motivo de cada instrução.
+
+### Próximos passos
+
+- Continuar praticando eventos `click`.
+- Consolidar funções callback.
+- Praticar funções nomeadas e separação de responsabilidades.
+- Avançar gradualmente para outros eventos do DOM.
