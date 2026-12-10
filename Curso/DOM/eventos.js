@@ -11,6 +11,13 @@ const botao1 = document.getElementById("mostrar-mensagem");
 const paragrafo1 = document.getElementById("mensagem1");
 const botao2 = document.getElementById("curtir");
 const paragrafo2 = document.getElementById("contador");
+const incrementar1 = document.getElementById("incrementar1");
+const incrementar5 = document.getElementById("incrementar5");
+const zerar = document.getElementById("zerar");
+const contadorCliques = document.getElementById("contador-cliques");
+const apresentacao = document.getElementById("apresentacao");
+const elementoNome = document.getElementById("nome");
+const elementoProfissao = document.getElementById("profissao");
 
 botao.addEventListener("click", () => {
   console.log("Você curtiu !");
@@ -48,4 +55,42 @@ function alternarCurtidas() {
   }
 
   paragrafo2.textContent = `Curtidas: ${curtidas}`;
+}
+incrementar1.addEventListener("click", () => {
+  clicou(1);
+});
+incrementar5.addEventListener("click", () => {
+  clicou(5);
+});
+zerar.addEventListener("click", zerou);
+
+let clique = 0;
+function clicou(x) {
+  clique += x;
+  contadorCliques.textContent = `Cliques: ${clique}`;
+}
+
+function zerou() {
+  clique = 0;
+  contadorCliques.textContent = `Cliques: ${clique}`;
+}
+
+apresentacao.addEventListener(
+  "click",
+  apresentar.bind(null, "Henrique", "Desenvolvedor"),
+);
+
+let apresentou = false;
+function apresentar(nome, profissao) {
+  apresentou = !apresentou;
+  if (apresentou) {
+    apresentacao.textContent = "Ocultar apresentação";
+    elementoNome.textContent = nome;
+    elementoProfissao.textContent = profissao;
+    console.log(`Olá, meu nome é ${nome} e eu sou ${profissao}`);
+  } else {
+    apresentacao.textContent = "Apresentar";
+    elementoNome.textContent = "";
+    elementoProfissao.textContent = "";
+  }
 }

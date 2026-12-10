@@ -8,12 +8,14 @@
     <title>Manipulação do DOM com eventos</title>
   </head>
   <body>
+    <!-- Botão que mostra mensagem ! -->
     <div class="container">
       <button id="botao" style="background-color: aqua" type="button">
         Clique aqui
       </button>
       <p id="mensagem"></p>
 
+      <!-- Botão que mostra e oculta mnsagem -->
       <button
         id="mostrar-mensagem"
         style="background-color: aqua"
@@ -23,11 +25,27 @@
       </button>
       <p id="mensagem1"></p>
 
+      <!-- Botão de curtir e descurtir -->
       <h2>Publicação</h2>
       <p>Gostou dessa publicação ?</p>
       <button id="curtir" type="button">Curtir</button>
 
       <p id="contador">Curtidas: 0</p>
+
+      <p id="contador-cliques">Cliques: 0</p>
+      <button id="incrementar1" type="button">Adicionar 1 clique</button>
+
+      <button id="incrementar5" type="button">Adicionar 5 Cliques</button>
+
+      <br /><br />
+      <button id="zerar" type="button">Zerar</button>
+    </div>
+
+    <div class="container">
+      <h1>Apresentação</h1>
+      <button id="apresentacao" type="button">Apresentar</button>
+      <p id="nome"></p>
+      <p id="profissao"></p>
     </div>
   </body>
 </html>

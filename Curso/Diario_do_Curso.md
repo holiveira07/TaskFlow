@@ -1477,3 +1477,101 @@ botao.addEventListener("click", () => {
   console.log("Botão clicado!");
 });
 ```
+
+
+# Módulo 10 — Manipulação do DOM
+
+## Aula 4 — Parâmetros, argumentos, bind() e callbacks
+
+**Data:** 10/12/2026
+
+### C — Conceito
+
+**Parâmetros e argumentos**
+
+- Parâmetros são identificadores declarados na definição de uma função.
+- Argumentos são os valores enviados durante a chamada da função.
+- Os parâmetros recebem os argumentos correspondentes.
+
+**Método bind()**
+
+O método `bind()` cria uma nova função com valores previamente associados aos seus parâmetros.
+
+Quando utilizado em um `addEventListener()`, permite preparar os argumentos sem executar a função imediatamente.
+
+**Controle de estado**
+
+Variáveis booleanas podem controlar a alternância entre dois estados, utilizando o operador `!`.
+
+### A — Aplicação
+
+Os conceitos foram aplicados em:
+
+- Contador com incremento de 1 ou 5.
+- Botão para zerar o contador.
+- Apresentação e ocultação de dados de um perfil.
+- Reutilização de funções com diferentes argumentos.
+- Atualização de elementos HTML utilizando `textContent`.
+
+### D — Demonstração
+
+#### 1. Função com parâmetro
+
+```javascript
+let clique = 0;
+
+function clicou(quantidade) {
+  clique += quantidade;
+  contadorCliques.textContent = `Cliques: ${clique}`;
+}
+```
+
+#### 2. Callbacks com argumentos
+
+```javascript
+incrementar1.addEventListener("click", () => {
+  clicou(1);
+});
+
+incrementar5.addEventListener("click", () => {
+  clicou(5);
+});
+```
+
+#### 3. Utilizando bind()
+
+```javascript
+apresentacao.addEventListener(
+  "click",
+  apresentar.bind(null, "Henrique", "Desenvolvedor"),
+);
+```
+
+#### 4. Alternância de apresentação
+
+```javascript
+let apresentou = false;
+
+function apresentar(nome, profissao) {
+  apresentou = !apresentou;
+
+  if (apresentou) {
+    apresentacao.textContent = "Ocultar apresentação";
+    elementoNome.textContent = nome;
+    elementoProfissao.textContent = profissao;
+  } else {
+    apresentacao.textContent = "Apresentar";
+    elementoNome.textContent = "";
+    elementoProfissao.textContent = "";
+  }
+}
+```
+
+### E — Evidência
+
+Foram implementadas e testadas funcionalidades de contador e apresentação de perfil, utilizando parâmetros, argumentos, callbacks, `bind()`, variáveis booleanas e manipulação do DOM.
+
+### R — Revisão
+
+Consolidada a diferença entre parâmetros e argumentos, a utilização de `bind()` para preparar funções com argumentos e a aplicação de callbacks em eventos do DOM.
+

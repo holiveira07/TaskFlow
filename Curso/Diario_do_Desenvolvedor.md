@@ -926,3 +926,66 @@ Percebi que não basta fazer o código funcionar: é importante entender o fluxo
 - Consolidar funções callback.
 - Praticar funções nomeadas e separação de responsabilidades.
 - Avançar gradualmente para outros eventos do DOM.
+
+## Registro de evolução — Parâmetros, bind() e interatividade no DOM
+
+**Data:** 10/12/2026
+
+### Conteúdo estudado
+
+Continuei os estudos sobre eventos e callbacks no JavaScript, aprofundando parâmetros, argumentos e o método `bind()`.
+
+### Práticas desenvolvidas
+
+**1. Contador com incremento variável**
+
+Implementei um contador com dois botões:
+
+- Um adiciona 1.
+- Outro adiciona 5.
+- Um terceiro botão zera o contador.
+
+Utilizei uma única função para realizar os incrementos, recebendo valores diferentes por parâmetros.
+
+**2. Apresentação de perfil**
+
+Desenvolvi uma funcionalidade para apresentar e ocultar informações utilizando:
+
+- `addEventListener()`;
+- `bind()`;
+- Parâmetros e argumentos;
+- Variável booleana;
+- Operador `!`;
+- Estrutura `if/else`;
+- `textContent`.
+
+**3. Depuração e nomenclatura**
+
+Identifiquei um problema causado pela utilização dos mesmos nomes para parâmetros e elementos do DOM.
+
+Aprendi a utilizar nomes mais descritivos para diferenciar elementos HTML de valores recebidos pelas funções.
+
+### Dificuldades e descobertas
+
+Compreendi que `bind()` prepara uma nova função com argumentos definidos, mas não executa a função imediatamente.
+
+Também consolidei a diferença entre passar uma referência de função e executar uma função diretamente.
+
+### Inteligência artificial aplicada
+
+Iniciei o estudo de desenvolvimento assistido por IA, comparando minha implementação com uma alternativa gerada pela ferramenta.
+
+Observei como a separação de responsabilidades pode melhorar a organização e a manutenção do código.
+
+### Minha evolução
+
+Consegui reutilizar funções em diferentes situações, trabalhar com argumentos distintos e implementar funcionalidades interativas sem duplicar a lógica principal.
+
+Também pratiquei a análise crítica de código apresentado por IA.
+
+### Próximos passos
+
+- Consolidar eventos e callbacks.
+- Continuar praticando funções com parâmetros.
+- Aprender a avaliar e testar código gerado por IA.
+- Avançar gradualmente no módulo de Manipulação do DOM.
