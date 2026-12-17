@@ -75,22 +75,65 @@ function zerou() {
   contadorCliques.textContent = `Cliques: ${clique}`;
 }
 
-apresentacao.addEventListener(
-  "click",
-  apresentar.bind(null, "Henrique", "Desenvolvedor"),
-);
+function apresentarDados(nome, profissao) {
+  apresentacao.textContent = "Ocultar Apresentação";
+  elementoNome.textContent = nome;
+  elementoProfissao.textContent = profissao;
+}
 
-let apresentou = false;
-function apresentar(nome, profissao) {
-  apresentou = !apresentou;
-  if (apresentou) {
-    apresentacao.textContent = "Ocultar apresentação";
-    elementoNome.textContent = nome;
-    elementoProfissao.textContent = profissao;
-    console.log(`Olá, meu nome é ${nome} e eu sou ${profissao}`);
+function ocultarDados() {
+  apresentacao.textContent = "Apresentar";
+  elementoNome.textContent = "";
+  elementoProfissao.textContent = "";
+}
+
+let perfilVisivel = false;
+function alternarApresentacao(nome, profissao) {
+  perfilVisivel = !perfilVisivel;
+
+  if (perfilVisivel) {
+    apresentarDados(nome, profissao);
   } else {
-    apresentacao.textContent = "Apresentar";
-    elementoNome.textContent = "";
-    elementoProfissao.textContent = "";
+    ocultarDados();
   }
 }
+
+apresentacao.addEventListener(
+  "click",
+  alternarApresentacao.bind(null, "Henrique", "Desenvolvedor"),
+);
+// conceito de borbulhamento de evento
+
+const pai = document.getElementById("pai");
+const filho = document.getElementById("filho");
+const botaoEvent = document.getElementById("botao-event");
+
+pai.addEventListener("click", eventPai);
+filho.addEventListener("click", eventFilho);
+botaoEvent.addEventListener("click", clickBotao);
+
+function clickBotao(event) {
+  console.log("clicou no botão");
+  console.log(event.target);
+  console.log(event.currentTarget);
+}
+
+function eventFilho() {
+  console.log("subiu para o filho");
+}
+function eventPai() {
+  console.log("subiu para o pai");
+}
+
+//::::: delegação de eventos! :::::: //
+
+const listaTarefa = document.getElementById("lista-tarefa");
+
+listaTarefa.addEventListener("click", (event) => {
+  const limiteDoClique = event.target.closest("li");
+  if (limiteDoClique) {
+    console.log(limiteDoClique.textContent);
+  } else {
+    console.log("clique em EXCLUIR");
+  }
+});

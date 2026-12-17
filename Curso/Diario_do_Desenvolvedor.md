@@ -989,3 +989,97 @@ Também pratiquei a análise crítica de código apresentado por IA.
 - Continuar praticando funções com parâmetros.
 - Aprender a avaliar e testar código gerado por IA.
 - Avançar gradualmente no módulo de Manipulação do DOM.
+
+### 17/12/2026
+
+# Diário do Desenvolvedor
+
+## Registro de evolução — 17/12/2026
+
+### Etapa: Manipulação do DOM — Eventos e Delegação de Eventos
+
+### 1. Conteúdos estudados
+
+Nesta etapa, avancei nos estudos de JavaScript e Manipulação do DOM, aprofundando o funcionamento dos eventos e a interação entre elementos da página.
+
+Trabalhei os seguintes conceitos:
+
+- Eventos e `addEventListener()`.
+- Callbacks e referências de funções.
+- Parâmetros e argumentos.
+- Arrow functions e utilização de `bind()`.
+- Construção de funcionalidades interativas.
+- Controle de estado utilizando variáveis booleanas.
+- Separação de responsabilidades.
+- Refatoração e organização do código.
+- Objeto `event`.
+- Diferença entre `target` e `currentTarget`.
+- Propagação de eventos (Event Bubbling).
+- `stopPropagation()` e `preventDefault()`.
+- Delegação de Eventos (Event Delegation).
+- Método `closest()`.
+- Tratamento de retornos `null`.
+
+### 2. Exercícios desenvolvidos
+
+Durante os estudos, desenvolvi funcionalidades práticas para consolidar os conceitos.
+
+Entre elas:
+
+- Sistema de curtir e descurtir.
+- Exibição e ocultação de conteúdo.
+- Contador com incrementos diferentes e opção de zerar.
+- Apresentação de dados de perfil.
+- Alternância entre exibição e ocultação de informações.
+- Identificação de elementos por meio do objeto `event`.
+- Captura de eventos utilizando um listener no elemento pai.
+
+### 3. Aprendizados importantes
+
+Um dos principais aprendizados foi compreender que uma função pode ser passada como referência para outra função e executada somente quando determinado evento acontece.
+
+Também compreendi melhor a diferença entre executar uma função e passar sua referência.
+
+Outro avanço importante foi perceber como o estado lógico de uma aplicação precisa permanecer consistente com o que está sendo apresentado na interface.
+
+Nos estudos sobre propagação, compreendi como um evento iniciado em um elemento pode chegar aos seus ancestrais.
+
+Isso abriu caminho para entender a Delegação de Eventos, que permite trabalhar com um único listener para vários elementos descendentes.
+
+### 4. Dificuldades e resolução de problemas
+
+Durante a implementação da lista de tarefas, encontrei um erro relacionado ao uso de `closest()`.
+
+O método retornava `null` quando o elemento clicado não possuía uma `<li>` correspondente entre seus ancestrais.
+
+Ao tentar acessar `textContent` desse resultado, o JavaScript gerava um `TypeError`.
+
+Consegui identificar a origem do problema e aplicar uma condição `if/else` para verificar se o elemento havia sido encontrado.
+
+Também percebi que uma condição `else` não identifica automaticamente um botão específico. Ela apenas representa o caminho alternativo quando a condição anterior não é satisfeita.
+
+Esse exercício reforçou a importância de compreender exatamente o que cada condição está verificando.
+
+### 5. Evolução da autonomia
+
+Estou avançando na capacidade de combinar diferentes recursos da linguagem para construir funcionalidades.
+
+Meu objetivo não é apenas memorizar métodos, mas compreender:
+
+- Por que utilizar determinado método.
+- Quando utilizá-lo.
+- Qual resultado ele retorna.
+- Quais situações podem provocar erros.
+- Como organizar o código para facilitar sua manutenção.
+
+Também estou desenvolvendo o hábito de investigar mensagens do console e procurar a causa dos erros antes de modificar o código.
+
+### 6. Próximo objetivo
+
+Concluir o exercício de Delegação de Eventos, identificando corretamente o botão de exclusão e implementando a remoção de tarefas.
+
+Depois disso, continuar a sequência do módulo de Manipulação do DOM.
+
+### 7. Observação
+
+A Delegação de Eventos ainda está em desenvolvimento. O exercício não foi concluído e será retomado na próxima sessão.

@@ -1478,7 +1478,6 @@ botao.addEventListener("click", () => {
 });
 ```
 
-
 # Módulo 10 — Manipulação do DOM
 
 ## Aula 4 — Parâmetros, argumentos, bind() e callbacks
@@ -1575,3 +1574,496 @@ Foram implementadas e testadas funcionalidades de contador e apresentação de p
 
 Consolidada a diferença entre parâmetros e argumentos, a utilização de `bind()` para preparar funções com argumentos e a aplicação de callbacks em eventos do DOM.
 
+### 17/12/2026
+
+## Módulo 4 — Manipulação do DOM
+
+### Aula: Eventos, Callbacks, Propagação e Delegação de Eventos
+
+# 1. Eventos no JavaScript
+
+Eventos são acontecimentos detectados pelo navegador que permitem que o JavaScript execute determinadas ações.
+
+Exemplos:
+
+- Clique em um botão (`click`).
+- Digitação em um campo (`input`).
+- Envio de um formulário (`submit`).
+- Movimento do mouse (`mousemove`).
+
+Para reagir a um evento, utilizamos o método `addEventListener()`.
+
+```javascript
+botao.addEventListener("click", () => {
+  console.log("Você clicou no botão!");
+});
+```
+
+O método recebe dois argumentos principais:
+
+1. O tipo de evento que será observado.
+2. A função que será executada quando o evento acontecer.
+
+# 2. Callbacks
+
+Callback é uma função passada como argumento para outra função, para ser executada posteriormente ou em determinado momento.
+
+Exemplo:
+
+```javascript
+function mostrarMensagem() {
+  console.log("Olá, desenvolvedor!");
+}
+
+botao.addEventListener("click", mostrarMensagem);
+```
+
+É importante compreender a diferença:
+
+- `mostrarMensagem`: passa a referência da função.
+- `mostrarMensagem()`: executa a função imediatamente.
+
+Não devemos executar a função diretamente quando queremos que o `addEventListener()` aguarde o evento para chamá-la.
+
+Exemplo incorreto:
+
+```javascript
+botao.addEventListener("click", console.log("Olá!"));
+```
+
+Nesse caso, `console.log()` é executado imediatamente, e seu retorno é passado ao `addEventListener()`.
+
+# 3. Parâmetros e argumentos em callbacks
+
+Parâmetro é a variável declarada na definição da função.
+
+Argumento é o valor fornecido quando a função é chamada.
+
+Exemplo:
+
+```javascript
+function clicou(valor) {
+  console.log(valor);
+}
+
+clicou(5);
+```
+
+Nesse exemplo:
+
+- `valor` é o parâmetro.
+- `5` é o argumento.
+
+Quando uma função recebe um parâmetro e não recebe um argumento correspondente, o valor será `undefined`, caso não exista um valor padrão.
+
+# 4. Passando argumentos para callbacks
+
+Uma função registrada diretamente no `addEventListener()` não recebe automaticamente os argumentos personalizados que desejamos passar.
+
+Podemos resolver isso utilizando uma arrow function:
+
+```javascript
+botao.addEventListener("click", () => {
+  clicou(5);
+});
+```
+
+Também estudamos o método `bind()`.
+
+O `bind()` cria uma nova função com argumentos previamente definidos.
+
+```javascript
+function somar(a, b) {
+  console.log(a + b);
+}
+
+botao.addEventListener("click", somar.bind(null, 10, 20));
+```
+
+Nesse exemplo:
+
+- `bind()` prepara a função.
+- `null` indica que não precisamos definir um contexto específico para `this`.
+- `10` e `20` são os argumentos previamente definidos.
+- A função será executada quando o evento acontecer.
+
+Comparamos duas formas:
+
+```javascript
+() => clicou(5);
+```
+
+```javascript
+clicou.bind(null, 5);
+```
+
+Ambas permitem preparar argumentos para uma função que será executada posteriormente.
+
+# 5. Construção de funcionalidades com eventos
+
+Desenvolvemos exercícios práticos para compreender como eventos, funções, variáveis e manipulação do DOM trabalham juntos.
+
+## 5.1. Alternância de curtida
+
+Construímos uma funcionalidade de curtir e descurtir utilizando:
+
+- Variável de estado booleana.
+- Condicional `if/else`.
+- Atualização de contador.
+- `classList`.
+- `textContent`.
+
+O exercício demonstrou como uma variável pode controlar o comportamento de uma interface.
+
+## 5.2. Exibir e ocultar conteúdo
+
+Desenvolvemos uma funcionalidade para exibir e ocultar informações por meio de um botão.
+
+Utilizamos:
+
+- Eventos de clique.
+- Variáveis booleanas.
+- Condicionais.
+- `textContent`.
+
+Também observamos que uma string vazia (`""`) é suficiente para limpar o conteúdo textual de um elemento.
+
+## 5.3. Contador de cliques
+
+Criamos um contador com três ações:
+
+- Incrementar de 1 em 1.
+- Incrementar de 5 em 5.
+- Zerar o contador.
+
+Implementação estudada:
+
+```javascript
+let clique = 0;
+
+function clicou(x) {
+  clique += x;
+  contadorCliques.textContent = `Cliques: ${clique}`;
+}
+
+function zerou() {
+  clique = 0;
+  contadorCliques.textContent = `Cliques: ${clique}`;
+}
+
+incrementar1.addEventListener("click", () => clicou(1));
+incrementar5.addEventListener("click", () => clicou(5));
+zerar.addEventListener("click", zerou);
+```
+
+O exercício reforçou a utilização de parâmetros e argumentos em funções chamadas por eventos.
+
+# 6. Organização e separação de responsabilidades
+
+Desenvolvemos uma funcionalidade de apresentação de perfil, exibindo nome e profissão ao clicar em um botão.
+
+Durante o exercício, trabalhamos com:
+
+- Separação entre elementos do DOM e variáveis de dados.
+- Funções responsáveis por apresentar informações.
+- Funções responsáveis por ocultar informações.
+- Variável booleana para controlar o estado da interface.
+- Alternância entre apresentar e ocultar.
+
+Exemplo da estrutura desenvolvida:
+
+```javascript
+function apresentarDados(nome, profissao) {
+  apresentacao.textContent = "Ocultar Apresentação";
+  elementoNome.textContent = nome;
+  elementoProfissao.textContent = profissao;
+}
+
+function ocultarDados() {
+  apresentacao.textContent = "Apresentar";
+  elementoNome.textContent = "";
+  elementoProfissao.textContent = "";
+}
+
+let perfilVisivel = false;
+
+function alternarApresentacao(nome, profissao) {
+  perfilVisivel = !perfilVisivel;
+
+  if (perfilVisivel) {
+    apresentarDados(nome, profissao);
+  } else {
+    ocultarDados();
+  }
+}
+
+apresentacao.addEventListener(
+  "click",
+  alternarApresentacao.bind(null, "Henrique", "Desenvolvedor"),
+);
+```
+
+Também analisamos o que acontece quando uma função é chamada diretamente, sem passar pelo evento.
+
+Identificamos que chamar uma função diretamente pode alterar a interface sem atualizar a variável que controla o estado.
+
+Isso pode provocar uma inconsistência entre o estado lógico e o que está sendo exibido na tela.
+
+Esse conceito será importante futuramente no estudo de gerenciamento de estado com React.
+
+# 7. Refatoração e separação de responsabilidades
+
+Estudamos a diferença entre refatoração e otimização.
+
+**Refatoração:**
+Consiste em reorganizar o código internamente sem alterar seu comportamento observável.
+
+Objetivos:
+
+- Melhorar a legibilidade.
+- Facilitar a manutenção.
+- Reduzir duplicações.
+- Organizar responsabilidades.
+
+**Otimização:**
+Busca melhorar aspectos como desempenho, consumo de memória e utilização de recursos.
+
+Também trabalhamos a ideia de que uma função deve possuir uma responsabilidade bem definida sempre que isso contribuir para a organização do código.
+
+# 8. Objeto Event
+
+O objeto `event` é fornecido automaticamente pelo navegador quando um evento acontece.
+
+Ele contém informações sobre o evento ocorrido e os elementos envolvidos.
+
+Exemplo:
+
+```javascript
+function identificarEvento(event) {
+  console.log(event);
+}
+
+botao.addEventListener("click", identificarEvento);
+```
+
+Propriedades estudadas:
+
+- `event.type`: informa o tipo de evento.
+- `event.target`: identifica o elemento onde o evento foi iniciado.
+- `event.currentTarget`: identifica o elemento ao qual o listener está associado.
+
+# 9. Diferença entre target e currentTarget
+
+O `target` identifica o elemento que iniciou o evento.
+
+O `currentTarget` identifica o elemento no qual o listener está sendo executado.
+
+Exemplo:
+
+```html
+<button id="botao">
+  <span>Clique aqui</span>
+</button>
+```
+
+Se o listener estiver registrado no botão e o clique acontecer no `span`:
+
+- `event.target`: será o `span`.
+- `event.currentTarget`: será o `button`.
+
+Se o clique acontecer diretamente no botão:
+
+- `event.target`: será o `button`.
+- `event.currentTarget`: será o `button`.
+
+# 10. Propagação de eventos — Event Bubbling
+
+Event Bubbling é o mecanismo pelo qual um evento iniciado em um elemento se propaga em direção aos seus elementos ancestrais.
+
+Exemplo:
+
+```html
+<div id="pai">
+  <div id="filho">
+    <button id="botao">Clique aqui</button>
+  </div>
+</div>
+```
+
+Ao clicar no botão, considerando listeners registrados nos três elementos, a propagação acontece nesta ordem:
+
+1. Botão.
+2. Filho.
+3. Pai.
+
+## 10.1. stopPropagation()
+
+O método `event.stopPropagation()` interrompe a propagação do evento para os elementos ancestrais.
+
+## 10.2. preventDefault()
+
+O método `event.preventDefault()` impede o comportamento padrão do navegador.
+
+Exemplos:
+
+- Impedir o envio padrão de um formulário.
+- Impedir a navegação padrão de um link.
+
+**Diferença fundamental:**
+
+- `stopPropagation()`: interrompe a propagação do evento.
+- `preventDefault()`: impede o comportamento padrão do navegador.
+
+Os dois métodos possuem finalidades diferentes.
+
+# 11. Delegação de Eventos — Event Delegation
+
+A Delegação de Eventos consiste em registrar um único listener em um elemento ancestral para tratar eventos originados em seus elementos descendentes.
+
+Em vez de adicionar um listener individual em cada elemento, utilizamos o mecanismo de propagação dos eventos.
+
+Exemplo:
+
+```html
+<ul id="lista-tarefa">
+  <li>Estudar JavaScript</li>
+  <li>Praticar DOM</li>
+  <li>Estudar React</li>
+  <li>Revisar CSS</li>
+</ul>
+```
+
+Registrando um único listener no elemento pai:
+
+```javascript
+const listaTarefa = document.getElementById("lista-tarefa");
+
+listaTarefa.addEventListener("click", (event) => {
+  console.log(event.target);
+  console.log(event.currentTarget);
+});
+```
+
+Ao clicar em uma `<li>`, o evento propaga-se até o `<ul>`, permitindo que o listener identifique o elemento que iniciou o evento.
+
+# 12. Identificando o elemento clicado
+
+Utilizando `event.target.textContent`, conseguimos recuperar o conteúdo textual do elemento que recebeu o clique.
+
+```javascript
+listaTarefa.addEventListener("click", (event) => {
+  console.log(event.target.textContent);
+});
+```
+
+Entretanto, quando existem elementos diferentes dentro da lista, o resultado depende do elemento efetivamente clicado.
+
+Por exemplo, se uma tarefa contém um botão:
+
+```html
+<ul id="lista-tarefa">
+  <li>
+    Estudar JavaScript
+    <button>Excluir</button>
+  </li>
+  <li>
+    Praticar DOM
+    <button>Excluir</button>
+  </li>
+</ul>
+```
+
+Ao clicar no botão, `event.target` identifica o botão, e não a `<li>`.
+
+Por isso, precisamos localizar o elemento da tarefa relacionado ao clique.
+
+# 13. Método closest()
+
+O método `closest()` procura o elemento mais próximo que corresponde a um seletor CSS.
+
+A busca começa no próprio elemento e segue em direção aos seus ancestrais.
+
+Exemplo:
+
+```javascript
+const tarefa = event.target.closest("li");
+```
+
+Se o clique acontecer em um botão dentro de uma `<li>`, o método encontrará a `<li>` correspondente.
+
+O método retorna:
+
+- Um elemento DOM, quando encontra correspondência.
+- `null`, quando não encontra nenhum elemento correspondente.
+
+# 14. Tratamento de null
+
+Durante o exercício, encontramos o erro:
+
+```text
+Uncaught TypeError: Cannot read properties of null (reading 'textContent')
+```
+
+O problema ocorreu porque tentamos acessar `textContent` de um resultado `null`.
+
+Exemplo:
+
+```javascript
+const tarefa = event.target.closest("li");
+
+console.log(tarefa.textContent);
+```
+
+Se `closest("li")` não encontrar uma `<li>`, a variável `tarefa` receberá `null`.
+
+Não podemos acessar propriedades de um elemento inexistente.
+
+Para resolver, utilizamos uma condição:
+
+```javascript
+const tarefa = event.target.closest("li");
+
+if (tarefa) {
+  console.log(tarefa.textContent);
+} else {
+  console.log("Nenhuma tarefa encontrada");
+}
+```
+
+# 15. Exercício prático em andamento
+
+Estamos desenvolvendo uma lista de tarefas utilizando Delegação de Eventos.
+
+Código atual trabalhado:
+
+```javascript
+const listaTarefa = document.getElementById("lista-tarefa");
+
+listaTarefa.addEventListener("click", (event) => {
+  const limiteDoClique = event.target.closest("li");
+
+  if (limiteDoClique) {
+    console.log(limiteDoClique.textContent);
+  } else {
+    console.log("clique no botão EXCLUIR");
+  }
+});
+```
+
+Durante a análise, identificamos uma questão importante:
+
+O `else` não garante que o clique aconteceu no botão excluir. Ele será executado sempre que o clique não encontrar uma `<li>` correspondente.
+
+Portanto, precisamos aprender a identificar especificamente o botão clicado, utilizando `closest("button")`.
+
+### Próxima etapa
+
+Continuar o exercício de Delegação de Eventos:
+
+1. Identificar a tarefa correspondente ao clique.
+2. Identificar especificamente o botão de exclusão.
+3. Diferenciar o clique na tarefa do clique no botão.
+4. Implementar a exclusão da tarefa utilizando `remove()`.
+5. Testar a funcionalidade e tratar situações inesperadas.
+
+**Status da aula:** em andamento.
